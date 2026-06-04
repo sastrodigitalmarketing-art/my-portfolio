@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saieshwar M — SEO & Google Ads Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --accent: #c8f547;
+    --accent2: #ff6b35;
+    --text: #f0ede8;
+    --muted: #555;
+    --border: #1e1e1e;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.2s, height 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(200,245,71,0.45);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, opacity 0.3s;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9997; opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 52px;
+    background: rgba(10,10,10,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.12em; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 52px 88px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; top: 50%; left: -10px;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(110px, 19vw, 270px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(200,245,71,0.05);
+    white-space: nowrap; pointer-events: none; user-select: none;
+    letter-spacing: 0.02em;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase;
+    margin-bottom: 28px; display: flex; align-items: center; gap: 14px;
+  }
+  .hero-tag::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 136px);
+    line-height: 0.88; letter-spacing: 0.02em; margin-bottom: 36px;
+  }
+  .hero-name span { color: var(--accent); display: block; }
+  .hero-desc { max-width: 500px; font-size: 15px; line-height: 1.75; color: #777; margin-bottom: 52px; }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0a;
+    padding: 13px 30px; font-family: 'Space Mono', monospace;
+    font-size: 12px; letter-spacing: 0.1em; text-decoration: none;
+    display: inline-block; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--accent2); }
+  .btn-secondary {
+    border: 1px solid #2a2a2a; color: var(--muted);
+    padding: 13px 30px; font-family: 'Space Mono', monospace;
+    font-size: 12px; letter-spacing: 0.1em; text-decoration: none;
+    display: inline-block; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-scroll {
+    position: absolute; right: 52px; bottom: 88px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    color: var(--muted); letter-spacing: 0.22em; writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 56px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: sLine 2s ease-in-out infinite;
+  }
+  @keyframes sLine { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:0.3;transform:scaleY(0.5)} }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--accent);
+    padding: 18px 52px;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .stat-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 36px; white-space: nowrap; flex-shrink: 0;
+    border-right: 1px solid rgba(0,0,0,0.12);
+  }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: #0a0a0a; line-height: 1; }
+  .stat-label { font-size: 10px; color: #2d3d00; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
+
+  /* SECTIONS */
+  section { padding: 96px 52px; }
+  .section-tag {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 14px;
+  }
+  .section-tag::after { content: ''; width: 56px; height: 1px; background: var(--border); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5.5vw, 68px);
+    line-height: 1; margin-bottom: 60px; letter-spacing: 0.02em;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p { font-size: 15px; line-height: 1.85; color: #777; margin-bottom: 18px; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 0; border-bottom: 1px solid var(--border);
+  }
+  .detail-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .detail-value { font-size: 13px; color: var(--text); }
+  .detail-value a { color: var(--accent); text-decoration: none; }
+
+  /* SKILLS */
+  .skills-section { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 2px; }
+  .skill-card {
+    background: var(--bg); padding: 30px 28px;
+    position: relative; overflow: hidden; transition: background 0.3s;
+  }
+  .skill-card:hover { background: #0f0f0f; }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 2px; height: 0; background: var(--accent);
+    transition: height 0.35s ease;
+  }
+  .skill-card:hover::before { height: 100%; }
+  .skill-svg { width: 28px; height: 28px; margin-bottom: 18px; }
+  .skill-svg path, .skill-svg rect, .skill-svg circle, .skill-svg polyline, .skill-svg line, .skill-svg polygon {
+    stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .skill-name { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--text); margin-bottom: 10px; letter-spacing: 0.05em; }
+  .skill-desc { font-size: 13px; color: #5a5a5a; line-height: 1.65; }
+  .skill-level { margin-top: 18px; height: 1px; background: #1c1c1c; position: relative; overflow: hidden; }
+  .skill-level-fill { height: 100%; background: var(--accent); width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; max-width: 720px; }
+  .exp-timeline::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 0; width: 1px; background: var(--border); }
+  .exp-item { padding-left: 36px; padding-bottom: 56px; position: relative; }
+  .exp-item:last-child { padding-bottom: 0; }
+  .exp-item::before { content: ''; position: absolute; left: -3px; top: 10px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+  .exp-date { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 10px; }
+  .exp-role { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .exp-company { font-size: 12px; color: var(--muted); margin-bottom: 18px; font-family: 'Space Mono', monospace; letter-spacing: 0.04em; }
+  .exp-achievements { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp-achievements li { font-size: 13.5px; color: #666; line-height: 1.65; padding-left: 18px; position: relative; }
+  .exp-achievements li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+
+  /* TOOLS */
+  .tools-section { background: var(--surface); }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tool-pill {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); padding: 10px 18px;
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--muted); letter-spacing: 0.06em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tool-pill:hover { border-color: var(--accent); color: var(--text); }
+  .tool-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .tool-pill svg path, .tool-pill svg circle, .tool-pill svg polyline, .tool-pill svg rect {
+    stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--accent); padding: 96px 52px; }
+  .contact-section .section-tag { color: #2d3d00; }
+  .contact-section .section-tag::after { background: rgba(0,0,0,0.12); }
+  .contact-section .section-title { color: #0a0a0a; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-text { font-size: 15px; line-height: 1.85; color: #3a4d00; }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 22px; background: rgba(0,0,0,0.07);
+    text-decoration: none; color: #0a0a0a; transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(0,0,0,0.14); }
+  .contact-link-icon { width: 20px; height: 20px; flex-shrink: 0; }
+  .contact-link-icon path, .contact-link-icon circle, .contact-link-icon polyline, .contact-link-icon rect, .contact-link-icon line {
+    stroke: #0a0a0a; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .contact-link-info { flex: 1; }
+  .contact-link-label { font-size: 10px; color: #5a6d00; letter-spacing: 0.12em; text-transform: uppercase; font-family: 'Space Mono', monospace; }
+  .contact-link-value { font-size: 13px; font-weight: 500; margin-top: 2px; }
+  .contact-arrow { font-size: 16px; opacity: 0.4; }
+
+  /* FOOTER */
+  footer {
+    padding: 28px 52px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-text { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+  .footer-text span { color: var(--accent); }
+
+  /* ANIM */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* PROJECTS */
+  .projects-section { background: var(--bg); }
+  .project-card {
+    border: 1px solid var(--border);
+    padding: 40px 40px 36px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: start;
+  }
+  .project-card:hover { border-color: rgba(200,245,71,0.25); }
+  .project-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+  .project-card:hover::before { width: 100%; }
+  .project-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--accent);
+    letter-spacing: 0.15em; margin-bottom: 16px;
+  }
+  .project-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    letter-spacing: 0.04em; line-height: 1;
+    margin-bottom: 14px;
+  }
+  .project-desc {
+    font-size: 14px; color: #666;
+    line-height: 1.75; max-width: 580px;
+    margin-bottom: 24px;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .project-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px; letter-spacing: 0.06em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .project-card:hover .project-tag { border-color: #2a2a2a; color: #888; }
+  .project-visual {
+    width: 160px; height: 160px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    position: relative; overflow: hidden;
+    background: var(--surface);
+  }
+  .project-visual svg {
+    width: 72px; height: 72px; opacity: 0.5;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .project-card:hover .project-visual svg { opacity: 0.9; transform: scale(1.08); }
+  .project-visual svg path, .project-visual svg rect,
+  .project-visual svg circle, .project-visual svg line,
+  .project-visual svg polyline, .project-visual svg polygon {
+    stroke: var(--accent); fill: none; stroke-width: 1.2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .project-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(200,245,71,0.04) 0%, transparent 70%);
+  }
+  .project-role-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    color: var(--accent); letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .project-role-badge::before {
+    content: ''; width: 5px; height: 5px;
+    background: var(--accent); border-radius: 50%;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .project-card { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px; }
+    .project-visual { width: 100%; height: 100px; }
+  }
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 72px; }
+    section { padding: 64px 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .stats-bar { padding: 18px 24px; }
+    .stat-item { padding: 0 20px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .hero-scroll { display: none; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SAIESHWAR.M</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#tools">Tools</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">DIGITAL</div>
+  <div class="hero-tag">Open to opportunities</div>
+  <h1 class="hero-name">
+    SAIESHWAR
+    <span>M.</span>
+  </h1>
+  <p class="hero-desc">
+    <strong>SEO & Google Ads Specialist</strong> based in Chennai —
+    14 months of hands-on experience in organic growth, paid search, and
+    conversion tracking across real business environments.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">GET IN TOUCH</a>
+    <a href="#experience" class="btn-secondary">VIEW EXPERIENCE</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">14</div>
+    <div class="stat-label">Months<br>Experience</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Companies<br>Worked</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">P1</div>
+    <div class="stat-label">Google<br>Rankings</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6+</div>
+    <div class="stat-label">Core<br>Skills</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">About</div>
+  <h2 class="section-title">WHO I AM</h2>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>
+        I'm a <strong>Chennai-based SEO and Google Ads specialist</strong> with 14 months
+        of practical experience across agency and in-house environments.
+      </p>
+      <p>
+        My work spans the full digital marketing stack — <strong>keyword research,
+        on-page SEO, Google Ads campaign management, GA4 conversion tracking,
+        and GSC performance analysis</strong>. I focus on building systems that
+        drive measurable organic and paid results.
+      </p>
+      <p>
+        I'm comfortable working independently, taking ownership of campaigns,
+        and translating data into clear next steps — not just reporting numbers.
+      </p>
+    </div>
+    <div class="about-details fade-in">
+      <div class="detail-row">
+        <span class="detail-label">Location</span>
+        <span class="detail-value">Chennai, Tamil Nadu</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Email</span>
+        <span class="detail-value"><a href="mailto:saithesastro@gmail.com">saithesastro@gmail.com</a></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Phone</span>
+        <span class="detail-value"><a href="tel:+919790773173">+91 97907 73173</a></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Experience</span>
+        <span class="detail-value">14 Months</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Education</span>
+        <span class="detail-value">B.Com — Accounting & Finance, 2025</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Status</span>
+        <span class="detail-value" style="color:var(--accent)">● Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-tag">Expertise</div>
+  <h2 class="section-title">WHAT I<br>SPECIALISE IN</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card fade-in">
+      <svg class="skill-svg" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+      </svg>
+      <div class="skill-name">SEARCH ENGINE OPTIMISATION</div>
+      <div class="skill-desc">On-page optimisation including meta tags, heading hierarchy, internal linking, URL structure, and content alignment to search intent.</div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="82"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <svg class="skill-svg" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+        <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        <polyline points="7,10 10,13 13,9 16,12"/>
+      </svg>
+      <div class="skill-name">GOOGLE ADS</div>
+      <div class="skill-desc">Campaign setup and management, keyword match type strategy, negative keyword lists, ad copy, bid strategy optimisation, and ad scheduling.</div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="72"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <svg class="skill-svg" viewBox="0 0 24 24">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+        <line x1="12" y1="22.08" x2="12" y2="12"/>
+      </svg>
+      <div class="skill-name">KEYWORD RESEARCH</div>
+      <div class="skill-desc">Search intent mapping, competitor gap analysis, long-tail keyword identification, and keyword-to-page mapping for maximum ranking potential.</div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="86"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <svg class="skill-svg" viewBox="0 0 24 24">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <div class="skill-name">GOOGLE ANALYTICS 4</div>
+      <div class="skill-desc">Event-based conversion tracking, traffic source segmentation, organic vs paid analysis, and custom exploration reports.</div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="66"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <svg class="skill-svg" viewBox="0 0 24 24">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+      <div class="skill-name">GOOGLE SEARCH CONSOLE</div>
+      <div class="skill-desc">Index coverage monitoring, click-through rate analysis, impression tracking, crawl error resolution, and sitemap submission.</div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="80"></div></div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <svg class="skill-svg" viewBox="0 0 24 24">
+        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+      </svg>
+      <div class="skill-name">TECHNICAL SEO</div>
+      <div class="skill-desc">Indexing audits, sitemap management, page speed basics, canonical tag implementation, and resolving site health issues.</div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="60"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Journey</div>
+  <h2 class="section-title">14 MONTHS<br>OF REAL WORK</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">FEB 2026 – PRESENT &nbsp;·&nbsp; 4 MONTHS</div>
+      <div class="exp-role">SEO & GOOGLE ADS EXECUTIVE</div>
+      <div class="exp-company">Residential Construction Company &nbsp;·&nbsp; Chennai</div>
+      <ul class="exp-achievements">
+        <li>Managing end-to-end Google Ads campaigns — keyword strategy, ad copy, bid management, and ad scheduling</li>
+        <li>Set up GA4 conversion tracking covering form submissions, phone clicks, and WhatsApp interactions</li>
+        <li>Conducting on-page SEO and keyword research across service pages and blog content</li>
+        <li>Monitoring organic and paid performance through GSC and GA4, identifying growth opportunities</li>
+        <li>Building and refining negative keyword lists to improve campaign efficiency and reduce wasted spend</li>
+        <li>Publishing SEO-optimised blog content aligned to high-intent local search terms</li>
+      </ul>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">MAY 2025 – DEC 2025 &nbsp;·&nbsp; 8 MONTHS</div>
+      <div class="exp-role">DIGITAL MARKETING EXECUTIVE</div>
+      <div class="exp-company">Hexmeta Solutions &nbsp;·&nbsp; SEO-Focused</div>
+      <ul class="exp-achievements">
+        <li>Achieved first-page Google rankings for targeted service-related keywords</li>
+        <li>Performed keyword research and mapped terms to relevant landing pages</li>
+        <li>Optimised meta titles, descriptions, headings, URLs, and internal link structures</li>
+        <li>Improved organic visibility using GSC insights and competitor SERP analysis</li>
+        <li>Tracked SEO performance and user behaviour using GA4</li>
+      </ul>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">MARCH 2025 – APRIL 2025 &nbsp;·&nbsp; 2 MONTHS</div>
+      <div class="exp-role">DIGITAL MARKETING INTERN</div>
+      <div class="exp-company">Hexmeta Solutions</div>
+      <ul class="exp-achievements">
+        <li>Assisted with keyword research and on-page SEO implementation</li>
+        <li>Supported SEO audits, content optimisation, and competitor analysis</li>
+        <li>Learned SEO fundamentals and professional workflows hands-on</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="tools-section">
+  <div class="section-tag">Toolstack</div>
+  <h2 class="section-title">TOOLS I<br>WORK WITH</h2>
+  <div class="tools-grid fade-in">
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Google Search Console
+    </div>
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Google Analytics 4
+    </div>
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="7,10 10,13 13,9 16,12"/></svg>
+      Google Ads
+    </div>
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      Ubersuggest
+    </div>
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      SEMrush
+    </div>
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+      Google Tag Manager
+    </div>
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+      WordPress
+    </div>
+
+    <div class="tool-pill">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      MS Excel / Sheets
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="section-tag">Projects</div>
+  <h2 class="section-title">THINGS I<br>HAVE BUILT</h2>
+
+  <div class="project-card fade-in">
+    <div class="project-left">
+      <div class="project-number">01 / PERSONAL PROJECT</div>
+      <div class="project-role-badge">Built during employment · 2026</div>
+      <h3 class="project-title">CONSTRUCTION QUALITY<br>CONTROL WEBSITE</h3>
+      <p class="project-desc">
+        Designed and developed a full landing page for a construction quality
+        inspection service — covering site audit workflows, QC inspection stages,
+        and a lead capture system. Built with a focus on clear service communication,
+        mobile responsiveness, and conversion-oriented structure.
+        Handled everything from layout and content to on-page SEO and page performance.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">HTML / CSS / JS</span>
+        <span class="project-tag">WordPress</span>
+        <span class="project-tag">On-Page SEO</span>
+        <span class="project-tag">Lead Capture Form</span>
+        <span class="project-tag">Mobile Responsive</span>
+        <span class="project-tag">Construction Domain</span>
+      </div>
+    </div>
+    <div class="project-visual">
+      <svg viewBox="0 0 72 72">
+        <!-- Building outline -->
+        <rect x="14" y="28" width="44" height="36"/>
+        <polyline points="8,28 36,8 64,28"/>
+        <!-- Windows -->
+        <rect x="20" y="34" width="10" height="10"/>
+        <rect x="42" y="34" width="10" height="10"/>
+        <!-- Door -->
+        <rect x="29" y="46" width="14" height="18"/>
+        <!-- Checkmark badge -->
+        <circle cx="54" cy="22" r="10"/>
+        <polyline points="49,22 53,26 59,17"/>
+      </svg>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-tag">Contact</div>
+  <h2 class="section-title" style="color:#0a0a0a">LET'S WORK<br>TOGETHER</h2>
+  <div class="contact-grid">
+    <div class="contact-text fade-in">
+      I'm looking for roles where I can apply my SEO and Google Ads experience to
+      drive real, measurable results. Based in Chennai — open to full-time positions
+      and freelance engagements.
+    </div>
+    <div class="contact-links fade-in">
+      <a href="mailto:saithesastro@gmail.com" class="contact-link">
+        <svg class="contact-link-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">saithesastro@gmail.com</div>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="tel:+919790773173" class="contact-link">
+        <svg class="contact-link-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.58 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.75a16 16 0 0 0 6 6l1.27-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Phone / WhatsApp</div>
+          <div class="contact-link-value">+91 97907 73173</div>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="https://linkedin.com/in/saieshwar" target="_blank" class="contact-link">
+        <svg class="contact-link-icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <div class="contact-link-info">
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">linkedin.com/in/saieshwar</div>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 <span>SAIESHWAR M</span></div>
+  <div class="footer-text">CHENNAI, INDIA</div>
+</footer>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cur.style.left=mx+'px'; cur.style.top=my+'px';
+  });
+  (function tick(){
+    rx+=(mx-rx)*0.11; ry+=(my-ry)*0.11;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cur.style.width='18px';cur.style.height='18px';ring.style.width='50px';ring.style.height='50px'; });
+    el.addEventListener('mouseleave',()=>{ cur.style.width='10px';cur.style.height='10px';ring.style.width='34px';ring.style.height='34px'; });
+  });
+
+  // Fade-in
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*70); obs.unobserve(e.target); } });
+  },{threshold:0.1});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+  // Skill bars animate on scroll
+  const skillObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.skill-level-fill').forEach(bar=>{
+          bar.style.width = bar.dataset.w+'%';
+        });
+        skillObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  document.querySelectorAll('.skill-card').forEach(el=>skillObs.observe(el));
+</script>
+</body>
+</html>
