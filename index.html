@@ -337,6 +337,77 @@
     .reveal.visible, .hero-name .line.play span { animation: none; }
     .marquee-track, .badge .ring { animation: none; }
   }
+
+  /* CASE STUDY — scoped to preserve existing portfolio styling */
+  .case-study { border-top: 1px solid var(--border); }
+  .case-intro { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:48px; margin-bottom:32px; }
+  .case-copy { color:#9a9a9a; font-size:15px; line-height:1.85; max-width:760px; }
+  .case-copy strong { color:var(--text); font-weight:500; }
+  .case-kicker { font-family:'Space Mono',monospace; font-size:10px; color:var(--accent); letter-spacing:.1em; text-transform:uppercase; margin-bottom:12px; }
+  .case-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,4vw,52px); line-height:1; letter-spacing:.02em; margin:0 0 14px; }
+  .case-meta { border-left:1px solid var(--border); padding-left:28px; }
+  .case-meta dl { display:grid; gap:14px; }
+  .case-meta dt { font-family:'Space Mono',monospace; font-size:10px; text-transform:uppercase; color:#777; letter-spacing:.08em; }
+  .case-meta dd { color:var(--text); font-size:14px; margin:4px 0 0; }
+  .case-meta a { color:var(--accent); text-decoration:none; }
+  .case-meta a:hover,.case-meta a:focus-visible { text-decoration:underline; }
+  .case-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:24px; }
+  .case-kpi { background:var(--surface); padding:25px 24px; min-width:0; }
+  .case-kpi strong { display:block; font-family:'Bebas Neue',sans-serif; color:var(--accent); font-size:clamp(36px,4.5vw,60px); font-weight:400; line-height:1; font-variant-numeric:tabular-nums; }
+  .case-kpi span { display:block; font-family:'Space Mono',monospace; font-size:10px; text-transform:uppercase; color:#b3b3b3; line-height:1.5; margin-top:9px; }
+  .case-charts { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; align-items:stretch; }
+  .case-chart { border:1px solid var(--border); background:var(--surface); padding:28px; min-width:0; }
+  .case-chart h3,.case-actions h3 { font-family:'Bebas Neue',sans-serif; font-size:30px; line-height:1.05; font-weight:400; letter-spacing:.02em; margin-bottom:8px; }
+  .case-chart p { color:#9a9a9a; font-size:12.5px; line-height:1.6; }
+  .case-legend { display:flex; flex-wrap:wrap; gap:10px 16px; margin:18px 0 16px; color:#b8b8b8; font-size:11px; }
+  .case-legend span { display:inline-flex; align-items:center; gap:6px; }
+  .case-swatch { display:inline-block; width:10px; height:10px; background:#747474; flex-shrink:0; }
+  .case-swatch.organic,.case-segment.organic { background:var(--accent); }
+  .case-swatch.paid,.case-segment.paid { background:var(--accent2); }
+  .case-table { display:grid; gap:8px; }
+  .case-month { display:grid; grid-template-columns:38px minmax(0,1fr) 36px 42px; gap:8px; align-items:center; font-size:11px; font-variant-numeric:tabular-nums; padding:1px 0; }
+  .case-month > span:first-child { color:#b5b5b5; font-family:'Space Mono',monospace; font-size:10px; }
+  .case-month .case-total,.case-month .case-organic { text-align:right; color:var(--text); white-space:nowrap; }
+  .case-month .case-organic { color:var(--accent); }
+  .case-month.case-table-head { color:#a0a0a0; font-size:9px; font-family:'Space Mono',monospace; text-transform:uppercase; }
+  .case-month.case-table-head span { font-size:9px; color:#a0a0a0; }
+  .case-track { display:flex; height:12px; background:#222; width:100%; overflow:hidden; }
+  .case-segment { height:100%; display:block; flex:0 0 auto; background:#747474; }
+  .case-scale { display:grid; grid-template-columns:38px minmax(0,1fr) 36px 42px; gap:8px; color:#777; font-size:9px; margin-top:9px; }
+  .case-scale div { display:flex; justify-content:space-between; font-family:'Space Mono',monospace; }
+  .case-channel-list { display:grid; gap:16px; margin-top:22px; }
+  .case-channel-label { display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-size:13px; color:#c4c4c4; margin-bottom:7px; }
+  .case-channel-label strong { font:400 12px 'Space Mono',monospace; color:var(--text); white-space:nowrap; }
+  .case-channel-track { display:block; height:7px; background:#232323; }
+  .case-channel-track .case-segment { background:#747474; }
+  .case-channel-track .case-segment.organic { background:var(--accent); }
+  .case-channel-track .case-segment.paid { background:var(--accent2); }
+  .case-channel-scale { display:flex; justify-content:space-between; margin-top:10px; font:10px 'Space Mono',monospace; color:#8b8b8b; }
+  .case-note { padding:16px 20px; border-left:2px solid var(--accent); background:var(--surface2); margin-top:18px; color:#a5a5a5; font-size:12px; line-height:1.75; }
+  .case-note strong { color:var(--text); font-weight:500; }
+  .case-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin:30px 0 0; }
+  .case-actions > div { border:1px solid var(--border); padding:28px; }
+  .case-actions .exp-achievements li { color:#9a9a9a; }
+  .case-actions p { color:#9a9a9a; font-size:14px; line-height:1.8; }
+  .case-actions p strong { color:var(--text); font-weight:500; }
+  .case-actions p + p { margin-top:12px; }
+  .case-study { scroll-margin-top:58px; }
+  @media (min-width:921px) and (max-width:1200px) { .nav-links { gap:18px; } }
+  @media (max-width:920px) {
+    .case-intro,.case-charts,.case-actions { grid-template-columns:1fr; gap:16px; }
+    .case-meta { padding-left:20px; }
+    .case-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .case-chart,.case-actions > div { padding:22px; }
+  }
+  @media (max-width:480px) {
+    .case-kpi { padding:20px 14px; }
+    .case-kpi span { font-size:9px; }
+    .case-chart,.case-actions > div { padding:16px; }
+    .case-month,.case-scale { grid-template-columns:30px minmax(0,1fr) 28px 34px; gap:5px; }
+    .case-month.case-table-head span { font-size:8px; }
+    .case-note { padding:14px; }
+  }
+
 </style>
 </head>
 <body>
@@ -352,6 +423,7 @@
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
+    <a href="#case-study">Case Study</a>
     <a href="#tools">Tools</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
@@ -371,11 +443,11 @@
       <p class="hero-desc reveal">
         <strong>SEO &amp; Google Ads Specialist</strong> based in Chennai. I turn
         search intent into <strong>measurable organic &amp; paid growth</strong> —
-        14 months across agency and in-house environments.
+        Around 20 months across agency and in-house environments, with a focus on SEO-driven lead generation.
       </p>
       <div class="hero-cta reveal">
         <a href="#contact" class="btn-primary magnetic" data-label="Say hi">GET IN TOUCH <span class="arr">→</span></a>
-        <a href="#experience" class="btn-secondary magnetic">VIEW EXPERIENCE</a>
+        <a href="#case-study" class="btn-secondary magnetic">VIEW CASE STUDY</a>
       </div>
     </div>
 
@@ -416,10 +488,10 @@
 
 <!-- STATS -->
 <div class="stats-bar">
-  <div class="stat-item reveal"><div class="stat-num" data-count="14">0</div><div class="stat-label">Months experience</div></div>
+  <div class="stat-item reveal"><div class="stat-num" data-count="20">0</div><div class="stat-label">Months experience</div></div>
   <div class="stat-item reveal"><div class="stat-num" data-count="2">0</div><div class="stat-label">Companies worked</div></div>
   <div class="stat-item reveal"><div class="stat-num"><span class="u">P1</span></div><div class="stat-label">Google rankings hit</div></div>
-  <div class="stat-item reveal"><div class="stat-num" data-count="6" data-suffix="+">0</div><div class="stat-label">Core skills</div></div>
+  <div class="stat-item reveal"><div class="stat-num" data-count="192">192</div><div class="stat-label">GA4 organic leads · 2026</div></div>
 </div>
 
 <!-- ABOUT -->
@@ -430,7 +502,7 @@
   </div>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>I'm a <strong>Chennai-based SEO and Google Ads specialist</strong> with 14 months of practical experience across agency and in-house environments.</p>
+      <p>I'm a <strong>Chennai-based SEO and Google Ads specialist</strong> with around 20 months of hands-on experience across agency and in-house environments.</p>
       <p>My work spans the full search stack — <strong>keyword research, on-page SEO, Google Ads campaign management, GA4 conversion tracking, and GSC performance analysis</strong>. I build systems that drive measurable organic and paid results.</p>
       <p>I work independently, take ownership of campaigns, and translate data into clear next steps — not just reporting numbers, but acting on them.</p>
     </div>
@@ -438,7 +510,7 @@
       <div class="detail-row"><span class="detail-label">Location</span><span class="detail-value">Chennai, Tamil Nadu</span></div>
       <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value"><a href="mailto:saithesastro@gmail.com">saithesastro@gmail.com</a></span></div>
       <div class="detail-row"><span class="detail-label">Phone</span><span class="detail-value"><a href="tel:+919790773173">+91 97907 73173</a></span></div>
-      <div class="detail-row"><span class="detail-label">Experience</span><span class="detail-value">14 Months</span></div>
+      <div class="detail-row"><span class="detail-label">Experience</span><span class="detail-value">~20 Months</span></div>
       <div class="detail-row"><span class="detail-label">Education</span><span class="detail-value">B.Com — Accounting &amp; Finance, 2025</span></div>
       <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value av">● Available</span></div>
     </div>
@@ -513,17 +585,19 @@
 <section class="block" id="experience" data-screen-label="Experience">
   <div class="section-head reveal">
     <div class="section-tag"><span class="idx">03</span> Journey</div>
-    <h2 class="section-title">14 MONTHS OF <em>REAL WORK</em></h2>
+    <h2 class="section-title">20 MONTHS OF <em>REAL WORK</em></h2>
   </div>
   <div class="exp-timeline">
     <div class="exp-item reveal">
-      <div class="exp-date">FEB 2026 – PRESENT &nbsp;·&nbsp; 4 MONTHS</div>
+      <div class="exp-date">FEB 2026 – PRESENT &nbsp;·&nbsp; 10+ MONTHS</div>
       <div class="exp-role">SEO &amp; GOOGLE ADS EXECUTIVE</div>
-      <div class="exp-company">Residential Construction Company &nbsp;·&nbsp; Chennai</div>
+      <div class="exp-company">HireAndBuild &nbsp;·&nbsp; Chennai</div>
       <ul class="exp-achievements">
         <li>Managing end-to-end Google Ads campaigns — keyword strategy, ad copy, bid management, and ad scheduling</li>
         <li>Set up GA4 conversion tracking covering form submissions, phone clicks, and WhatsApp interactions</li>
-        <li>Conducting on-page SEO and keyword research across service pages and blog content</li>
+        <li>Led on-page and technical SEO initiatives across service pages and blogs, including content rewrites, schema, internal linking and redirects</li>
+        <li>Contributed to website redesign and rebuilt the construction cost calculator to support enquiry generation</li>
+        <li>GA4 recorded 393 new leads across acquisition channels, including 192 attributed to Organic Search (March 1–December 29, 2026)</li>
         <li>Monitoring organic and paid performance through GSC and GA4, identifying growth opportunities</li>
         <li>Building negative keyword lists to improve campaign efficiency and reduce wasted spend</li>
         <li>Publishing SEO-optimised blog content aligned to high-intent local search terms</li>
@@ -554,10 +628,121 @@
   </div>
 </section>
 
+
+<!-- CASE STUDY -->
+<section class="block case-study" id="case-study" data-screen-label="Case Study">
+  <div class="section-head reveal">
+    <div class="section-tag"><span class="idx">04</span> Case Study</div>
+    <h2 class="section-title">FROM SEARCH <em>TO ENQUIRIES</em></h2>
+  </div>
+  <div class="case-intro reveal">
+    <div>
+      <div class="case-kicker">HireAndBuild · Residential construction · Chennai</div>
+      <h3 class="case-title">Driving measurable website lead generation</h3>
+      <p class="case-copy">At HireAndBuild, my focus has been connecting high-intent construction searches with relevant service pages and a smoother enquiry journey. I worked on technical and on-page SEO, content strategy, website improvements and analytics to support <strong>measurable acquisition.</strong></p>
+    </div>
+    <aside class="case-meta" aria-label="Case study details">
+      <dl>
+        <div><dt>Role</dt><dd>SEO &amp; Google Ads Executive</dd></div>
+        <div><dt>Reporting period</dt><dd>1 Mar – 29 Dec 2026</dd></div>
+        <div><dt>Source</dt><dd>Google Analytics 4 · Lead acquisition</dd></div>
+        <div><dt>Website</dt><dd><a href="https://hireandbuild.com/" target="_blank" rel="noopener noreferrer">hireandbuild.com ↗</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+  <div class="case-kpis reveal" aria-label="GA4 performance summary">
+    <div class="case-kpi"><strong>393</strong><span>New leads · all channels</span></div>
+    <div class="case-kpi"><strong>192</strong><span>Organic search leads</span></div>
+    <div class="case-kpi"><strong>48.85%</strong><span>Organic share of leads</span></div>
+    <div class="case-kpi"><strong>97</strong><span>Peak tracked month · August</span></div>
+  </div>
+  <div class="case-charts">
+    <figure class="case-chart reveal">
+      <h3>Monthly lead performance</h3>
+      <p>GA4 New leads by month and acquisition channel. December is through the 29th.</p>
+      <div class="case-legend"><span><i class="case-swatch organic"></i>Organic Search</span><span><i class="case-swatch paid"></i>Paid Search</span><span><i class="case-swatch"></i>Other channels</span></div>
+      <div class="case-table" role="group" aria-label="Monthly channel breakdown from January through December 29">
+        <div class="case-month case-table-head" aria-hidden="true"><span>Month</span><span>Tracked leads</span><span style="text-align:right">Total</span><span style="text-align:right">SEO</span></div>
+          <div class="case-month" aria-label="Jan: 0 total, 0 organic search, 0 paid search, 0 other channels">
+            <span>Jan</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:0%"></span><span class="case-segment paid" style="width:0%"></span><span class="case-segment" style="width:0%"></span></div><span class="case-total">0</span><span class="case-organic">0</span>
+          </div>
+          <div class="case-month" aria-label="Feb: 0 total, 0 organic search, 0 paid search, 0 other channels">
+            <span>Feb</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:0%"></span><span class="case-segment paid" style="width:0%"></span><span class="case-segment" style="width:0%"></span></div><span class="case-total">0</span><span class="case-organic">0</span>
+          </div>
+          <div class="case-month" aria-label="Mar: 0 total, 0 organic search, 0 paid search, 0 other channels">
+            <span>Mar</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:0%"></span><span class="case-segment paid" style="width:0%"></span><span class="case-segment" style="width:0%"></span></div><span class="case-total">0</span><span class="case-organic">0</span>
+          </div>
+          <div class="case-month" aria-label="Apr: 0 total, 0 organic search, 0 paid search, 0 other channels">
+            <span>Apr</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:0%"></span><span class="case-segment paid" style="width:0%"></span><span class="case-segment" style="width:0%"></span></div><span class="case-total">0</span><span class="case-organic">0</span>
+          </div>
+          <div class="case-month" aria-label="May: 12 total, 4 organic search, 5 paid search, 3 other channels">
+            <span>May</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:4%"></span><span class="case-segment paid" style="width:5%"></span><span class="case-segment" style="width:3%"></span></div><span class="case-total">12</span><span class="case-organic">4</span>
+          </div>
+          <div class="case-month" aria-label="Jun: 31 total, 15 organic search, 10 paid search, 6 other channels">
+            <span>Jun</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:15%"></span><span class="case-segment paid" style="width:10%"></span><span class="case-segment" style="width:6%"></span></div><span class="case-total">31</span><span class="case-organic">15</span>
+          </div>
+          <div class="case-month" aria-label="Jul: 36 total, 18 organic search, 7 paid search, 11 other channels">
+            <span>Jul</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:18%"></span><span class="case-segment paid" style="width:7%"></span><span class="case-segment" style="width:11%"></span></div><span class="case-total">36</span><span class="case-organic">18</span>
+          </div>
+          <div class="case-month" aria-label="Aug: 97 total, 48 organic search, 19 paid search, 30 other channels">
+            <span>Aug</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:48%"></span><span class="case-segment paid" style="width:19%"></span><span class="case-segment" style="width:30%"></span></div><span class="case-total">97</span><span class="case-organic">48</span>
+          </div>
+          <div class="case-month" aria-label="Sep: 34 total, 12 organic search, 15 paid search, 7 other channels">
+            <span>Sep</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:12%"></span><span class="case-segment paid" style="width:15%"></span><span class="case-segment" style="width:7%"></span></div><span class="case-total">34</span><span class="case-organic">12</span>
+          </div>
+          <div class="case-month" aria-label="Oct: 52 total, 32 organic search, 4 paid search, 16 other channels">
+            <span>Oct</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:32%"></span><span class="case-segment paid" style="width:4%"></span><span class="case-segment" style="width:16%"></span></div><span class="case-total">52</span><span class="case-organic">32</span>
+          </div>
+          <div class="case-month" aria-label="Nov: 44 total, 27 organic search, 10 paid search, 7 other channels">
+            <span>Nov</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:27%"></span><span class="case-segment paid" style="width:10%"></span><span class="case-segment" style="width:7%"></span></div><span class="case-total">44</span><span class="case-organic">27</span>
+          </div>
+          <div class="case-month" aria-label="Dec*: 91 total, 37 organic search, 32 paid search, 22 other channels">
+            <span>Dec*</span><div class="case-track" aria-hidden="true"><span class="case-segment organic" style="width:37%"></span><span class="case-segment paid" style="width:32%"></span><span class="case-segment" style="width:22%"></span></div><span class="case-total">91</span><span class="case-organic">37</span>
+          </div>
+      </div>
+      <div class="case-scale" aria-hidden="true"><span></span><div><span>0</span><span>50</span><span>100 leads</span></div><span></span><span></span></div>
+    </figure>
+    <figure class="case-chart reveal">
+      <h3>Lead acquisition by channel</h3>
+      <p>First-user primary channel group · full-period share of 393 GA4 new leads.</p>
+      <div class="case-channel-list">
+          <div><div class="case-channel-label"><span>Organic Search</span><strong>192 · 48.85%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment organic" style="width:48.8550%"></span></div></div>
+          <div><div class="case-channel-label"><span>Paid Search</span><strong>102 · 25.95%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment paid" style="width:25.9542%"></span></div></div>
+          <div><div class="case-channel-label"><span>Direct</span><strong>43 · 10.94%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment other" style="width:10.9415%"></span></div></div>
+          <div><div class="case-channel-label"><span>Organic Video</span><strong>27 · 6.87%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment other" style="width:6.8702%"></span></div></div>
+          <div><div class="case-channel-label"><span>Cross-network</span><strong>18 · 4.58%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment other" style="width:4.5802%"></span></div></div>
+          <div><div class="case-channel-label"><span>Organic Social</span><strong>7 · 1.78%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment other" style="width:1.7812%"></span></div></div>
+          <div><div class="case-channel-label"><span>AI Assistant</span><strong>2 · 0.51%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment other" style="width:0.5089%"></span></div></div>
+          <div><div class="case-channel-label"><span>Referral</span><strong>2 · 0.51%</strong></div><div class="case-channel-track" aria-hidden="true"><span class="case-segment other" style="width:0.5089%"></span></div></div>
+      </div>
+      <div class="case-channel-scale" aria-hidden="true"><span>0%</span><span>100% of leads</span></div>
+    </figure>
+  </div>
+  <div class="case-note reveal"><strong>Measurement context:</strong> GA4 reported zero New leads from January through April. This may reflect incomplete lead tracking, not zero enquiries. The monthly channel rows sum to 397 (193 organic), while the full-period report shows 393 (192 organic); the headline figures use the full-period report. GA4 attribution is based on first-user acquisition channel, not CRM-verified unique or qualified leads. These are website-level results, not solely individually attributable conversions.</div>
+  <div class="case-actions">
+    <div class="reveal">
+      <div class="case-kicker">Approach</div>
+      <h3>What I worked on</h3>
+      <ul class="exp-achievements">
+        <li>Mapped high-intent construction keywords to service and landing pages.</li>
+        <li>Optimised page content, internal links, metadata, structured data and indexing.</li>
+        <li>Helped improve the website experience and rebuilt the construction cost calculator.</li>
+        <li>Monitored visibility and conversion performance through GA4 and Search Console.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="case-kicker">Outcome</div>
+      <h3>What the data shows</h3>
+      <p>Organic Search was the leading first-user acquisition channel, accounting for <strong>192 of 393 tracked new leads (48.85%).</strong></p>
+      <p>Recorded organic leads rose from <strong>4 in May to 37 in December</strong> through the 29th. The August peak was 48 organic and 97 total leads. GA4 also attributed two new leads to AI Assistant traffic.</p>
+    </div>
+  </div>
+</section>
+
 <!-- TOOLS -->
 <section class="block tools-section" id="tools" data-screen-label="Tools">
   <div class="section-head reveal">
-    <div class="section-tag"><span class="idx">04</span> Toolstack</div>
+    <div class="section-tag"><span class="idx">05</span> Toolstack</div>
     <h2 class="section-title">TOOLS I <em>WORK WITH</em></h2>
   </div>
   <div class="tools-grid reveal">
@@ -575,7 +760,7 @@
 <!-- PROJECTS -->
 <section class="block" id="projects" data-screen-label="Projects">
   <div class="section-head reveal">
-    <div class="section-tag"><span class="idx">05</span> Projects</div>
+    <div class="section-tag"><span class="idx">06</span> Projects</div>
     <h2 class="section-title">THINGS I <em>HAVE BUILT</em></h2>
   </div>
   <div class="project-card reveal">
@@ -603,7 +788,7 @@
 <section class="contact-section" id="contact" data-screen-label="Contact">
   <div class="contact-bg-word">HELLO</div>
   <div class="section-head reveal">
-    <div class="section-tag"><span class="idx">06</span> Contact</div>
+    <div class="section-tag"><span class="idx">07</span> Contact</div>
     <h2 class="section-title">LET'S WORK<br>TOGETHER</h2>
   </div>
   <div class="contact-grid">
@@ -741,3 +926,4 @@
 </script>
 </body>
 </html>
+
