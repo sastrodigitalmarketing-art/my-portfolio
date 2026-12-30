@@ -27,7 +27,7 @@
     font-family: 'DM Sans', sans-serif;
     font-weight: 300;
     overflow-x: hidden;
-    cursor: none;
+    cursor: auto;
     -webkit-font-smoothing: antialiased;
   }
   ::selection { background: var(--accent); color: #0a0a0a; }
@@ -39,7 +39,7 @@
     pointer-events: none; z-index: 9999;
     transform: translate(-50%, -50%);
     transition: width .25s, height .25s, background .25s;
-    mix-blend-mode: difference;
+    visibility: hidden;
   }
   .cursor-ring {
     width: 38px; height: 38px; border: 1px solid rgba(200,245,71,0.4);
@@ -47,6 +47,7 @@
     pointer-events: none; z-index: 9998;
     transform: translate(-50%, -50%);
     transition: width .3s, height .3s, opacity .3s, border-color .3s;
+    visibility: hidden;
   }
   .cursor.is-hover { width: 0; height: 0; }
   .cursor-ring.is-hover { width: 56px; height: 56px; border-color: var(--accent); background: rgba(200,245,71,0.08); }
@@ -58,11 +59,9 @@
     padding: 5px 9px; border-radius: 100px; opacity: 0; transition: opacity .2s; text-transform: uppercase;
   }
   .cursor-label.show { opacity: 1; }
-
-  /* GRAIN */
-  body::before {
-    content: ''; position: fixed; inset: 0; z-index: 9997; pointer-events: none; opacity: .5;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  @media (min-width: 921px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body.has-custom-cursor { cursor: none; }
+    body.has-custom-cursor .cursor, body.has-custom-cursor .cursor-ring { visibility: visible; }
   }
 
   /* NAV */
@@ -70,11 +69,11 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
     padding: 20px var(--pad);
-    background: rgba(10,10,10,0); backdrop-filter: blur(0px);
+    background: rgba(10,10,10,0);
     border-bottom: 1px solid transparent;
-    transition: background .4s, border-color .4s, padding .4s, backdrop-filter .4s;
+    transition: background .2s, border-color .2s;
   }
-  nav.scrolled { background: rgba(10,10,10,0.82); backdrop-filter: blur(14px); border-bottom-color: var(--border); padding: 14px var(--pad); }
+  nav.scrolled { background: rgba(10,10,10,0.97); border-bottom-color: var(--border); }
   .nav-logo { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: .14em; display: flex; align-items: center; gap: 9px; }
   .nav-logo .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 0%,100%{ opacity:1; transform: scale(1);} 50%{ opacity:.4; transform: scale(.7);} }
@@ -233,7 +232,7 @@
   .skill-name { font-family:'Space Mono', monospace; font-size: 12px; color: var(--text); margin-bottom: 12px; letter-spacing: .04em; }
   .skill-desc { font-size: 13.5px; color: #6a6a6a; line-height: 1.7; }
   .skill-level { margin-top: 22px; height: 2px; background: #1c1c1c; position: relative; overflow: hidden; }
-  .skill-level-fill { height: 100%; background: var(--accent); width: 0; transition: width 1.3s cubic-bezier(.4,0,.2,1); }
+  .skill-level-fill { height: 100%; background: var(--accent); }
 
   /* EXPERIENCE */
   .exp-timeline { position: relative; max-width: 760px; }
@@ -315,10 +314,8 @@
   .to-top span { display:inline-block; transition: transform .25s; }
   .to-top:hover span { transform: translateY(-3px); }
 
-  /* REVEAL ANIM — base is visible; entrance is an additive keyframe so content can never get stuck hidden */
+  /* STABLE SECTIONS: no opacity or position changes on scroll. */
   .reveal { opacity: 1; }
-  .reveal.visible { animation: revealUp .75s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes revealUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 
   /* MOBILE */
   @media (max-width: 920px) {
@@ -340,7 +337,7 @@
     .nav-links { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .reveal.visible, .hero-name .line.play span { animation: none; }
+    .hero-name .line.play span { animation: none; }
     .marquee-track, .badge .ring { animation: none; }
   }
 
@@ -465,7 +462,7 @@
 <!-- STATS -->
 <div class="stats-bar">
   <div class="stat-item reveal"><div class="stat-num" data-experience="number">1.75</div><div class="stat-label">Years experience</div></div>
-  <div class="stat-item reveal"><div class="stat-num" data-count="2">0</div><div class="stat-label">Companies worked</div></div>
+  <div class="stat-item reveal"><div class="stat-num" data-count="2">2</div><div class="stat-label">Companies worked</div></div>
   <div class="stat-item reveal"><div class="stat-num"><span class="u">P1</span></div><div class="stat-label">Google rankings hit</div></div>
   <div class="stat-item reveal"><div class="stat-num" data-count="294">294</div><div class="stat-label">Organic + paid leads · 2026</div></div>
 </div>
@@ -507,7 +504,7 @@
       </div>
       <div class="skill-name">SEARCH ENGINE OPTIMISATION</div>
       <div class="skill-desc">On-page optimisation including meta tags, heading hierarchy, internal linking, URL structure, and content aligned to search intent.</div>
-      <div class="skill-level"><div class="skill-level-fill" data-w="82"></div></div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="82" style="width:82%"></div></div>
     </div>
     <div class="skill-card reveal">
       <div class="skill-top">
@@ -516,7 +513,7 @@
       </div>
       <div class="skill-name">GOOGLE ADS</div>
       <div class="skill-desc">Campaign setup and management, keyword match strategy, negative keyword lists, ad copy, bid strategy, and ad scheduling.</div>
-      <div class="skill-level"><div class="skill-level-fill" data-w="72"></div></div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="72" style="width:72%"></div></div>
     </div>
     <div class="skill-card reveal">
       <div class="skill-top">
@@ -525,7 +522,7 @@
       </div>
       <div class="skill-name">KEYWORD RESEARCH</div>
       <div class="skill-desc">Search intent mapping, competitor gap analysis, long-tail identification, and keyword-to-page mapping for ranking potential.</div>
-      <div class="skill-level"><div class="skill-level-fill" data-w="86"></div></div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="86" style="width:86%"></div></div>
     </div>
     <div class="skill-card reveal">
       <div class="skill-top">
@@ -534,7 +531,7 @@
       </div>
       <div class="skill-name">GOOGLE ANALYTICS 4</div>
       <div class="skill-desc">Event-based conversion tracking, traffic source segmentation, organic vs paid analysis, and custom exploration reports.</div>
-      <div class="skill-level"><div class="skill-level-fill" data-w="66"></div></div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="66" style="width:66%"></div></div>
     </div>
     <div class="skill-card reveal">
       <div class="skill-top">
@@ -543,7 +540,7 @@
       </div>
       <div class="skill-name">GOOGLE SEARCH CONSOLE</div>
       <div class="skill-desc">Index coverage monitoring, CTR analysis, impression tracking, crawl error resolution, and sitemap submission.</div>
-      <div class="skill-level"><div class="skill-level-fill" data-w="80"></div></div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="80" style="width:80%"></div></div>
     </div>
     <div class="skill-card reveal">
       <div class="skill-top">
@@ -552,7 +549,7 @@
       </div>
       <div class="skill-name">TECHNICAL SEO</div>
       <div class="skill-desc">Indexing audits, sitemap management, page speed basics, canonical implementation, and resolving site health issues.</div>
-      <div class="skill-level"><div class="skill-level-fill" data-w="60"></div></div>
+      <div class="skill-level"><div class="skill-level-fill" data-w="60" style="width:60%"></div></div>
     </div>
   </div>
 </section>
@@ -799,71 +796,67 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateExperience();});
   setInterval(updateExperience, 60*60*1000);
 
-  /* CUSTOM CURSOR */
+  /* CUSTOM CURSOR: update only when a mouse actually moves. No idle animation loop. */
   const cur = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
   const label = document.getElementById('cursorLabel');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove', e => {
-    mx=e.clientX; my=e.clientY;
-    cur.style.left=mx+'px'; cur.style.top=my+'px';
-    label.style.left=mx+'px'; label.style.top=(my+34)+'px';
-  });
-  (function tick(){ rx+=(mx-rx)*0.16; ry+=(my-ry)*0.16; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(tick); })();
-  document.querySelectorAll('a, button, .photo-frame').forEach(el=>{
-    const lbl = el.closest('[data-label]')?.dataset.label || el.dataset.label;
-    el.addEventListener('mouseenter',()=>{
-      cur.classList.add('is-hover'); ring.classList.add('is-hover');
-      if(lbl){ ring.classList.add('is-label'); label.textContent = lbl; label.classList.add('show'); }
+  const mouseEffects = window.matchMedia('(min-width: 921px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frameId = 0, latestPointer = null, lastTarget = null;
+  function hideCursor(){
+    latestPointer = null;
+    if(frameId){ cancelAnimationFrame(frameId); frameId = 0; }
+    document.body.classList.remove('has-custom-cursor');
+    cur.classList.remove('is-hover');
+    ring.classList.remove('is-hover','is-label');
+    label.classList.remove('show');
+    lastTarget = null;
+  }
+  document.addEventListener('pointermove', e => {
+    if(!mouseEffects.matches || e.pointerType !== 'mouse') return;
+    latestPointer = {x:e.clientX,y:e.clientY,target:e.target};
+    if(frameId) return;
+    frameId = requestAnimationFrame(() => {
+      frameId = 0;
+      if(!latestPointer || !mouseEffects.matches) return;
+      const {x,y,target} = latestPointer;
+      document.body.classList.add('has-custom-cursor');
+      const pos = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+      cur.style.transform = pos;
+      ring.style.transform = pos;
+      label.style.transform = `translate3d(${x}px,${y+34}px,0) translate(-50%,-50%)`;
+      const active = target.closest('a, button, .photo-frame');
+      if(active === lastTarget) return;
+      lastTarget = active;
+      const lbl = active?.closest('[data-label]')?.dataset.label || active?.dataset.label;
+      cur.classList.toggle('is-hover', !!active);
+      ring.classList.toggle('is-hover', !!active);
+      ring.classList.toggle('is-label', !!lbl);
+      label.classList.toggle('show', !!lbl);
+      if(lbl) label.textContent = lbl;
     });
-    el.addEventListener('mouseleave',()=>{
-      cur.classList.remove('is-hover'); ring.classList.remove('is-hover','is-label'); label.classList.remove('show');
-    });
-  });
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', hideCursor);
+  window.addEventListener('blur', hideCursor);
+  mouseEffects.addEventListener('change', hideCursor);
 
-  /* NAV SCROLL STATE */
+  /* NAV STATE: only one small update when crossing the threshold. */
   const nav = document.getElementById('nav');
-  const onScroll = () => { nav.classList.toggle('scrolled', window.scrollY > 40); };
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  let wasScrolled = null;
+  function onScroll(){
+    const scrolled = window.scrollY > 40;
+    if(scrolled !== wasScrolled){
+      nav.classList.toggle('scrolled', scrolled);
+      wasScrolled = scrolled;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 
-  /* HERO NAME REVEAL */
+  /* HERO NAME REVEAL: one initial entrance, no scroll-triggered section animations. */
   requestAnimationFrame(()=>{ document.querySelectorAll('.hero-name .line').forEach(l=>l.classList.add('play')); });
 
-  /* SCROLL-BASED REVEAL (robust everywhere) */
-  const reveals = [...document.querySelectorAll('.reveal')];
-  reveals.forEach((el,i)=>{ el.dataset.delay = (i%4)*70; });
-  const skillCards = [...document.querySelectorAll('.skill-card')];
-  const statItems = [...document.querySelectorAll('.stat-item')];
-
-  function runCount(item){
-    const el = item.querySelector('[data-count]'); if(!el) return;
-    const target = +el.dataset.count, suffix = el.dataset.suffix || ''; let n=0;
-    const step = Math.max(1, Math.round(target/28));
-    const t = setInterval(()=>{ n+=step; if(n>=target){ n=target; clearInterval(t);} el.textContent = n + suffix; }, 28);
-  }
-
-  function check(){
-    const vh = window.innerHeight;
-    reveals.forEach(el=>{
-      if(el.classList.contains('visible')) return;
-      if(el.getBoundingClientRect().top < vh*0.92){ setTimeout(()=>el.classList.add('visible'), +el.dataset.delay||0); }
-    });
-    skillCards.forEach(el=>{
-      if(el.dataset.done) return;
-      if(el.getBoundingClientRect().top < vh*0.85){ el.dataset.done=1; el.querySelectorAll('.skill-level-fill').forEach(b=>{ b.style.width=b.dataset.w+'%'; }); }
-    });
-    statItems.forEach(el=>{
-      if(el.dataset.done) return;
-      if(el.getBoundingClientRect().top < vh*0.9){ el.dataset.done=1; runCount(el); }
-    });
-  }
-  window.addEventListener('scroll', check, {passive:true});
-  window.addEventListener('resize', check);
-  window.addEventListener('load', check);
-  requestAnimationFrame(()=>requestAnimationFrame(check));
-
   /* MAGNETIC BUTTONS */
-  if(!reduce){
+  if(mouseEffects.matches){
     document.querySelectorAll('.magnetic').forEach(el=>{
       el.addEventListener('mousemove', e=>{
         const r = el.getBoundingClientRect();
@@ -876,7 +869,7 @@
   }
 
   /* PHOTO PARALLAX TILT */
-  if(!reduce){
+  if(mouseEffects.matches){
     const wrap = document.getElementById('photoWrap');
     const frame = document.getElementById('photoFrame');
     wrap.addEventListener('mousemove', e=>{
@@ -888,15 +881,29 @@
     wrap.addEventListener('mouseleave', ()=>{ frame.style.transform=''; });
   }
 
-  /* HERO BG WORD DRIFT */
-  if(!reduce){
-    const bgWord = document.querySelector('.hero-bg-word');
-    window.addEventListener('scroll', ()=>{ bgWord.style.transform = `translateY(calc(-50% + ${window.scrollY*0.12}px))`; }, {passive:true});
-  }
-
   /* SEAMLESS MARQUEE (duplicate content) */
   const mq = document.getElementById('marquee');
   mq.innerHTML += mq.innerHTML;
+  if('IntersectionObserver' in window && !reduce){
+    const decorative = [
+      [document.querySelector('.marquee'), mq],
+      [document.querySelector('.hero-photo-wrap'), document.querySelector('.badge .ring')]
+    ];
+    const animationTargets = new Map(decorative.filter(([container, animated])=>container && animated));
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        const animated = animationTargets.get(entry.target);
+        if(animated) animated.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+      });
+    });
+    animationTargets.forEach((animated,container)=>{
+      animated.style.animationPlayState = 'paused';
+      observer.observe(container);
+    });
+    const marquee = document.querySelector('.marquee');
+    marquee.addEventListener('mouseenter',()=>{ mq.style.animationPlayState='paused'; });
+    marquee.addEventListener('mouseleave',()=>{ if(marquee.getBoundingClientRect().bottom>0 && marquee.getBoundingClientRect().top<innerHeight) mq.style.animationPlayState='running'; });
+  }
 </script>
 </body>
 </html>
